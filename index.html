@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Седмица по бюджет – изтегли приложението</title>
+<meta name="description" content="Седмично меню в рамките на бюджета и готов списък за покупки с цените от магазините. Изтегли за Android или добави на iPhone.">
+<meta name="theme-color" content="#2b2539">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Седмица по бюджет">
+<meta property="og:description" content="Седмично меню в рамките на бюджета и списък за покупки с цените от магазините.">
+<meta property="og:image" content="https://jjbjani.github.io/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f3ee;--card:#fffdf9;--ink:#2b2539;--soft:#6b6577;--line:#e3dcd0;--acc:#f7921e;--acc2:#ffa53d;--dark:#9a4d00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+a{color:inherit}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+header{padding:18px 0}
+header img{height:44px;display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:24px 0 40px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+.lead{font-size:19px;color:var(--soft);margin:0 0 26px;max-width:34em}
+.btns{display:grid;gap:12px;max-width:420px}
+.dl{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:18px;padding:14px 18px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left;width:100%;transition:transform .15s,box-shadow .15s}
+.dl:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(43,37,57,.12)}
+.dl:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dl svg{width:34px;height:34px;flex:none}
+.dl b{display:block;font-size:19px}
+.dl small{display:block;color:var(--soft);font-size:14px}
+.dl.main{background:var(--acc);border-color:var(--acc)}
+.dl.main small{color:#4a3520}
+.alt{margin-top:14px;font-size:15px;color:var(--soft)}
+.alt a{font-weight:600;color:var(--dark)}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:390/844;border-radius:38px;border:10px solid var(--ink);overflow:hidden;box-shadow:0 24px 50px rgba(43,37,57,.25);background:var(--ink)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hint{display:none;margin-top:12px;font-size:15px;background:#fdebd5;border-radius:12px;padding:10px 14px;color:var(--dark);max-width:420px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 18px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.feat b{display:block;font-size:17px;margin-bottom:4px}
+.feat p{margin:0;color:var(--soft);font-size:15px}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--acc);display:grid;place-items:center;margin-bottom:10px;font-size:20px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:none;width:200px;scroll-snap-align:start}
+.shots img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.shots figcaption{font-size:14px;color:var(--soft);margin-top:6px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.howto h3{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:10px}
+.howto h3 svg{width:26px;height:26px}
+.howto ol{margin:0;padding-left:22px}
+.howto li{margin:6px 0}
+.howto .note{font-size:14px;color:var(--soft);margin:10px 0 0}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--dark)}
+dialog{border:0;border-radius:22px;padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(43,37,57,.55)}
+.dlg{padding:22px}
+.dlg h3{margin:0 0 6px;font-size:22px}
+.dlg p{margin:0 0 14px;color:var(--soft)}
+.ist{display:grid;gap:12px;margin:0 0 18px;padding:0;list-style:none;counter-reset:s}
+.ist li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;counter-increment:s}
+.ist li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.kbd{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.kbd svg{width:16px;height:16px}
+.go{display:block;text-align:center;text-decoration:none;background:var(--acc);border-radius:14px;padding:14px;font-weight:700;font-size:17px}
+.close{display:block;width:100%;margin-top:8px;background:none;border:0;font:inherit;color:var(--soft);padding:10px;cursor:pointer}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:8px}.phone{display:none}}
+@media (prefers-reduced-motion:reduce){.dl{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79a4.44 4.44 0 0 0-3.75 2.28c-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74s1.78.74 2.99.72c1.24-.02 2.02-1.12 2.77-2.23a9.8 9.8 0 0 0 1.26-2.58 3.98 3.98 0 0 1-2.41-3.68zM14.1 5.86A3.98 3.98 0 0 0 15.04 3a4.06 4.06 0 0 0-2.63 1.36 3.8 3.8 0 0 0-.96 2.76 3.36 3.36 0 0 0 2.65-1.26z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header><div class="wrap"><img src="img/logo.svg" alt="Седмица по бюджет"></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Седмично меню, което <span>спазва бюджета</span></h1>
+      <p class="lead">Казваш колко души сте и колко искаш да похарчиш. Приложението подрежда закуски, обеди и вечери и прави списък за покупки с реалните цени от магазините.</p>
+      <div class="btns">
+        <a class="dl" id="b-and" href="download/sedmica-po-budzhet.apk" download>
+          <svg aria-hidden="true"><use href="#i-android"/></svg>
+          <span><b>Изтегли за Android</b><small>APK файл · 1,5 MB</small></span>
+        </a>
+        <button class="dl" id="b-ios" type="button">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg>
+          <span><b>Инсталирай на iPhone</b><small>Добави на началния екран · 3 стъпки</small></span>
+        </button>
+      </div>
+      <p class="hint" id="pc-hint">Отвори тази страница на телефона си: <b>jjbjani.github.io</b></p>
+      <p class="alt">Или <a href="https://jjbjani.github.io/sedmica-po-budzhet/">отвори приложението в браузъра</a> – без инсталиране.</p>
+    </div>
+    <div class="phone"><img src="img/menu.jpg" alt="Меню за седмицата в приложението"></div>
+  </div>
+
+  <section aria-labelledby="h-what">
+    <h2 id="h-what">Какво прави</h2>
+    <div class="feats">
+      <div class="feat"><div class="ic" aria-hidden="true">🍽️</div><b>Меню за седмицата</b><p>Закуска, обяд и вечеря за всеки ден. Сменяш ястие със стрелка, а цената се смята наново.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true">🧾</div><b>Списък за покупки</b><p>Подреден по магазини, с цената на опаковката, която реално ще купиш.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true">🏠</div><b>Какво имаш вкъщи</b><p>Отбелязваш наличните продукти и те излизат от списъка. Виждаш и какво ще ти остане.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true">💶</div><b>Реални цени</b><p>Цените са от отворените данни на kolkostruva.bg за твоя град и избраните вериги.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-shots">
+    <h2 id="h-shots">Как изглежда</h2>
+    <div class="shots">
+      <figure><img src="img/menu.jpg" alt="" loading="lazy"><figcaption>Меню</figcaption></figure>
+      <figure><img src="img/shop.jpg" alt="" loading="lazy"><figcaption>Покупки</figcaption></figure>
+      <figure><img src="img/home.jpg" alt="" loading="lazy"><figcaption>У дома</figcaption></figure>
+      <figure><img src="img/plan.jpg" alt="" loading="lazy"><figcaption>План и бюджет</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">Как се инсталира</h2>
+    <div class="steps">
+      <div class="howto">
+        <h3><svg aria-hidden="true"><use href="#i-android"/></svg>Android</h3>
+        <ol>
+          <li>Натисни <b>„Изтегли за Android“</b>.</li>
+          <li>Отвори сваления файл от известието или от „Изтеглени файлове“.</li>
+          <li>Ако телефонът попита, разреши инсталиране от този източник.</li>
+          <li>Натисни <b>Инсталирай</b>.</li>
+        </ol>
+        <p class="note">Ако Google Play Protect предупреди за непознат разработчик, избери „Още подробности → Инсталирай въпреки това“. Приложението се отваря през Chrome.</p>
+      </div>
+      <div class="howto">
+        <h3><svg aria-hidden="true"><use href="#i-apple"/></svg>iPhone</h3>
+        <ol>
+          <li>Отвори <a href="https://jjbjani.github.io/sedmica-po-budzhet/">приложението</a> в <b>Safari</b>.</li>
+          <li>Натисни <span class="kbd"><svg aria-hidden="true"><use href="#i-share"/></svg>Сподели</span> долу в средата.</li>
+          <li>Избери <span class="kbd"><svg aria-hidden="true"><use href="#i-plus"/></svg>Добави към началния екран</span>.</li>
+        </ol>
+        <p class="note">Иконката се появява при другите приложения и се отваря на цял екран.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Цени: отворени данни на <a href="https://kolkostruva.bg/opendata">kolkostruva.bg</a>. Цените са ориентировъчни и може да се различават в магазина.</div></footer>
+
+<dialog id="ios" aria-labelledby="ios-h">
+  <div class="dlg">
+    <h3 id="ios-h">Инсталиране на iPhone</h3>
+    <p>Apple не позволява сваляне на файл, затова приложението се добавя от Safari.</p>
+    <ol class="ist">
+      <li><span>Натисни бутона отдолу – приложението ще се отвори в <b>Safari</b>.</span></li>
+      <li><span>Там натисни <span class="kbd"><svg aria-hidden="true"><use href="#i-share"/></svg>Сподели</span>.</span></li>
+      <li><span>Избери <span class="kbd"><svg aria-hidden="true"><use href="#i-plus"/></svg>Добави към началния екран</span> и после <b>Добави</b>.</span></li>
+    </ol>
+    <a class="go" href="https://jjbjani.github.io/sedmica-po-budzhet/">Отвори приложението</a>
+    <button class="close" type="button" id="ios-x">Затвори</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAnd = /Android/i.test(ua);
+  var a = document.getElementById('b-and'), i = document.getElementById('b-ios');
+  if (isIOS) { i.classList.add('main'); a.parentNode.appendChild(a); }   // iPhone: бутонът за iPhone е първи и оранжев
+  else if (isAnd) a.classList.add('main');                               // Android: бутонът за Android е оранжев
+  else document.getElementById('pc-hint').style.display = 'block';       // компютър: подсказка да се отвори на телефона
+  var d = document.getElementById('ios');
+  i.addEventListener('click', function () { if (d.showModal) d.showModal(); else location.href = 'https://jjbjani.github.io/sedmica-po-budzhet/'; });
+  document.getElementById('ios-x').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+</body>
+</html>
